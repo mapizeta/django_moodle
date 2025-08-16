@@ -1,0 +1,19 @@
+<!-- usuarios/templates/usuarios/index.html -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Moodle Sync</title>
+</head>
+<body>
+    <h1>Sincronización Moodle</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" name="cargar">Cargar y Matricular Usuarios</button>
+        <button type="submit" name="listar">Listar Usuarios Existentes</button>
+    </form>
+
+    <p>{{ mensaje }}</p>
+</body>
+</html>
