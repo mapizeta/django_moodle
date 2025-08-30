@@ -6,4 +6,6 @@ from . import views
 urlpatterns = [
     path("", views.index, name="index"),
     path("add_user/", views.add_user, name="add_user"),
+    path("test-moodle-token/", views.test_moodle_token, name="test_moodle_token"),
+
 ]

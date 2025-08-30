@@ -1,6 +1,8 @@
 from django.shortcuts import render
 from . import moodle_api
 from .forms import MoodleUserForm
+from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
 
 def index(request):
     mensaje = ""
@@ -28,7 +30,7 @@ def add_user(request):
                 "phone1": request.POST.get("phone1", ""),
             }
             resultado = moodle_api.crear_usuario(user_data)
-            
+            print("resultado:", resultado)
             if resultado:
                 mensaje     = f"Usuario creado: {resultado[0]['id']}"
                 user_id     = int(resultado[0]["id"])
@@ -47,3 +49,20 @@ def add_user(request):
         "mensaje": mensaje
     })
 
+@csrf_exempt
+def test_moodle_token(request):
+    
+    MOODLE_URL = "https://aulavirtual.mejoreduc.cl"
+    """
+    Vista para probar si un token de Moodle es válido.
+    Recibe GET o POST con 'token' y devuelve JSON.
+    """
+    token = request.GET.get("token") or request.POST.get("token")
+    if not token:
+        return JsonResponse({"error": "No se proporcionó token"}, status=400)
+
+    is_valid, data = moodle_api.check_token_valid(MOODLE_URL, token)  # ahora sí devuelve 2 valores
+    return JsonResponse({
+        "token_valid": is_valid,
+        "response": data
+    })

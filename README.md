@@ -1,3 +1,10 @@
+
+URL crear usuario
+http://localhost:8000/add_user/
+
+URL Validar token
+http://localhost:8000/test-moodle-token/?token=TOKEN_STRING
+
 🚀 Futuras funcionalidades sugeridas
 ✔ Subir archivo Excel personalizado.
 

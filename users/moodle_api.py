@@ -9,7 +9,7 @@ scope = [
 ]
 
 MOODLE_URL = "https://aulavirtual.mejoreduc.cl"
-MOODLE_TOKEN = "35abc6377393c3c6b0ee87180ee5ee7c"
+MOODLE_TOKEN = "e10499dfee0edea03d017248464ec375"
 MOODLE_WS_FUNCTION_CREATE = "core_user_create_users"
 MOODLE_WS_FUNCTION_GET = "core_user_get_users_by_field"
 
@@ -167,3 +167,18 @@ def eliminar_usuario_por_username(username):
     else:
         print(f"❌ Error al eliminar usuario: {response.text}")
         return False
+
+def check_token_valid(moodle_url, token):
+    params = {
+        "wstoken": token,
+        "wsfunction": "core_webservice_get_site_info",
+        "moodlewsrestformat": "json"
+    }
+    try:
+        r = requests.get(f"{moodle_url}/webservice/rest/server.php", params=params, timeout=5)
+        data = r.json()
+        if "exception" in data:
+            return False, data  # token inválido, retorna error
+        return True, data       # token válido, retorna info
+    except Exception as e:
+        return False, {"error": str(e)}
